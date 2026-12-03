@@ -42,7 +42,9 @@ function LotDeletePage() {
 
     try {
       await axios.delete(`/api/lots/${lot_id}`)
-      navigate('/')
+      navigate('/lots', {
+        state: { successMessage: '로트가 삭제되었습니다.' },
+      })
     } catch (requestError) {
       setError(
         requestError.response?.status === 404

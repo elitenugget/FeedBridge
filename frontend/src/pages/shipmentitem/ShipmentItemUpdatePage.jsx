@@ -96,7 +96,9 @@ function ShipmentItemUpdatePage() {
           shipmentItemData,
       )
 
-      navigate('/')
+      navigate('/shipment-items', {
+        state: { successMessage: '출하 품목이 수정되었습니다.' },
+      })
     } catch (requestError) {
       setError(
         requestError.response?.status === 404

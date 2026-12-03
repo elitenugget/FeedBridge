@@ -54,7 +54,9 @@ function ShipmentCreatePage() {
 
       await axios.post('/api/shipments', shipmentData)
 
-      navigate('/')
+      navigate('/shipments', {
+        state: { successMessage: '출하가 등록되었습니다.' },
+      })
     } catch (requestError) {
       setError(
         requestError.response?.data?.message

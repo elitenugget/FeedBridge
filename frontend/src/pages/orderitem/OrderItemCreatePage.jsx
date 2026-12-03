@@ -37,7 +37,9 @@ function OrderItemCreatePage() {
 
     try {
       await axios.post('/api/order-items', orderItem)
-      navigate('/')
+      navigate('/order-items', {
+        state: { successMessage: '주문 품목이 등록되었습니다.' },
+      })
     } catch (requestError) {
       setError(
         requestError.response?.data?.message ||

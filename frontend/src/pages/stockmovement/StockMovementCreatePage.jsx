@@ -60,7 +60,9 @@ function StockMovementCreatePage() {
           stockMovementData,
       )
 
-      navigate('/')
+      navigate('/stock-movements', {
+        state: { successMessage: '재고 이동이 등록되었습니다.' },
+      })
     } catch (requestError) {
       setError(
         requestError.response?.data?.message

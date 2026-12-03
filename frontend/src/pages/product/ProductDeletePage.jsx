@@ -42,7 +42,9 @@ function ProductDeletePage() {
 
     try {
       await axios.delete(`/api/products/${product_id}`)
-      navigate('/')
+      navigate('/products', {
+        state: { successMessage: '상품이 삭제되었습니다.' },
+      })
     } catch (requestError) {
       setError(
         requestError.response?.status === 404

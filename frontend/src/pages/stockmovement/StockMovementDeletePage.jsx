@@ -58,7 +58,9 @@ function StockMovementDeletePage() {
           `/api/stock-movements/${movement_id}`,
       )
 
-      navigate('/')
+      navigate('/stock-movements', {
+        state: { successMessage: '재고 이동이 삭제되었습니다.' },
+      })
     } catch (requestError) {
       setError(
         requestError.response?.status === 404

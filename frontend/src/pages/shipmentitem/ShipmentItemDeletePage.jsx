@@ -50,7 +50,9 @@ function ShipmentItemDeletePage() {
           `/api/shipment-items/${shipment_item_id}`,
       )
 
-      navigate('/')
+      navigate('/shipment-items', {
+        state: { successMessage: '출하 품목이 삭제되었습니다.' },
+      })
     } catch (requestError) {
       setError(
         requestError.response?.status === 404

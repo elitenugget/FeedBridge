@@ -87,7 +87,9 @@ function FarmUpdatePage() {
 
     try {
       await axios.put(`/api/farms/${farm_id}`, farm)
-      navigate('/')
+      navigate('/farms', {
+        state: { successMessage: '농장 정보가 수정되었습니다.' },
+      })
     } catch (requestError) {
       setError(
         requestError.response?.status === 404

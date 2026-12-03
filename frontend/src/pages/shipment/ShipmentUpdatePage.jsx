@@ -105,7 +105,9 @@ function ShipmentUpdatePage() {
           shipmentData,
       )
 
-      navigate('/')
+      navigate('/shipments', {
+        state: { successMessage: '출하 정보가 수정되었습니다.' },
+      })
     } catch (requestError) {
       setError(
         requestError.response?.status === 404

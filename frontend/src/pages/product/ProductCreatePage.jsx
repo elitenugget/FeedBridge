@@ -61,7 +61,9 @@ function ProductCreatePage() {
 
     try {
       await axios.post('/api/products', product)
-      navigate('/products')
+      navigate('/products', {
+        state: { successMessage: '상품이 등록되었습니다.' },
+      })
     } catch (requestError) {
       setError(
         requestError.response?.data?.message ||

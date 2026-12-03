@@ -54,7 +54,9 @@ function LotCreatePage() {
 
     try {
       await axios.post('/api/lots', lot)
-      navigate('/')
+      navigate('/lots', {
+        state: { successMessage: '로트가 등록되었습니다.' },
+      })
     } catch (requestError) {
       setError(
         requestError.response?.data?.message ||

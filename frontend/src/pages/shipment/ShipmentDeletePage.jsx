@@ -56,7 +56,9 @@ function ShipmentDeletePage() {
     try {
       await axios.delete(`/api/shipments/${shipment_id}`)
 
-      navigate('/')
+      navigate('/shipments', {
+        state: { successMessage: '출하가 삭제되었습니다.' },
+      })
     } catch (requestError) {
       if (requestError.response?.status === 404) {
         setError('이미 삭제되었거나 존재하지 않는 출하 정보입니다.')

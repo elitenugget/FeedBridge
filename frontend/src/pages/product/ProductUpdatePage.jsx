@@ -99,7 +99,9 @@ function ProductUpdatePage() {
 
     try {
       await axios.put(`/api/products/${product_id}`, product)
-      navigate('/')
+      navigate('/products', {
+        state: { successMessage: '상품 정보가 수정되었습니다.' },
+      })
     } catch (requestError) {
       setError(
         requestError.response?.data?.message ||

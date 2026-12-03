@@ -51,7 +51,9 @@ function FarmCreatePage() {
 
     try {
       await axios.post('/api/farms', farm)
-      navigate('/')
+      navigate('/farms', {
+        state: { successMessage: '농장이 등록되었습니다.' },
+      })
     } catch (requestError) {
       setError(
         requestError.response?.data?.message ||

@@ -1,8 +1,13 @@
 import { useEffect, useState } from 'react'
 import axios from 'axios'
-import { Link } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 
 function LotListPage() {
+  const location = useLocation()
+  const navigate = useNavigate()
+  const [successMessage, setSuccessMessage] = useState(
+    location.state?.successMessage || '',
+  )
   const [lots, setLots] = useState([])
   const [productId, setProductId] = useState('')
   const [qualityStatus, setQualityStatus] = useState('')
@@ -10,6 +15,14 @@ function LotListPage() {
   const [endDate, setEndDate] = useState('')
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+
+  useEffect(() => {
+    if (!successMessage) return undefined
+
+    navigate(location.pathname, { replace: true, state: {} })
+    const timer = window.setTimeout(() => setSuccessMessage(''), 3000)
+    return () => window.clearTimeout(timer)
+  }, [location.pathname, navigate, successMessage])
 
   const requestLots = async (url, params = {}) => {
     setLoading(true)
@@ -122,6 +135,13 @@ function LotListPage() {
             메인 대시보드
           </Link>
         </div>
+
+        {successMessage && (
+          <div className="alert alert-success alert-dismissible" role="alert">
+            <strong>✓</strong> {successMessage}
+            <button type="button" className="btn-close" aria-label="알림 닫기" onClick={() => setSuccessMessage('')} />
+          </div>
+        )}
 
         <section className="card shadow-sm mb-4">
           <div className="card-body">
@@ -258,19 +278,7 @@ function LotListPage() {
                                 className="btn btn-sm btn-outline-primary"
                                 to={`/lots/${lot.lot_id}`}
                             >
-                              상세
-                            </Link>
-                            <Link
-                                className="btn btn-sm btn-outline-secondary"
-                                to={`/lots/${lot.lot_id}/edit`}
-                            >
-                              수정
-                            </Link>
-                            <Link
-                                className="btn btn-sm btn-outline-danger"
-                                to={`/lots/${lot.lot_id}/delete`}
-                            >
-                              삭제
+                              상세조회
                             </Link>
                           </div>
                         </td>

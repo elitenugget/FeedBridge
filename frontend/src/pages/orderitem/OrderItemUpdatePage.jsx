@@ -71,7 +71,9 @@ function OrderItemUpdatePage() {
           `/api/order-items/${order_item_id}`,
           orderItem,
       )
-      navigate('/')
+      navigate('/order-items', {
+        state: { successMessage: '주문 품목이 수정되었습니다.' },
+      })
     } catch (requestError) {
       setError(
         requestError.response?.status === 404

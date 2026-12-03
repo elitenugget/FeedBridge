@@ -42,7 +42,9 @@ function OrderDeletePage() {
 
     try {
       await axios.delete(`/api/orders/${order_id}`)
-      navigate('/')
+      navigate('/orders', {
+        state: { successMessage: '주문이 삭제되었습니다.' },
+      })
     } catch (requestError) {
       setError(
         requestError.response?.status === 404

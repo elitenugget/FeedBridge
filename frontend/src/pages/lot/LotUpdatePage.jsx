@@ -90,7 +90,9 @@ function LotUpdatePage() {
 
     try {
       await axios.put(`/api/lots/${lot_id}`, lot)
-      navigate('/')
+      navigate('/lots', {
+        state: { successMessage: '로트 정보가 수정되었습니다.' },
+      })
     } catch (requestError) {
       setError(
         requestError.response?.status === 404

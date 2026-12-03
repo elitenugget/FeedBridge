@@ -84,7 +84,9 @@ function OrderUpdatePage() {
 
     try {
       await axios.put(`/api/orders/${order_id}`, order)
-      navigate('/')
+      navigate('/orders', {
+        state: { successMessage: '주문 정보가 수정되었습니다.' },
+      })
     } catch (requestError) {
       setError(
         requestError.response?.status === 404

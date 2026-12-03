@@ -55,7 +55,9 @@ function ShipmentItemCreatePage() {
           shipmentItemData,
       )
 
-      navigate('/')
+      navigate('/shipment-items', {
+        state: { successMessage: '출하 품목이 등록되었습니다.' },
+      })
     } catch (requestError) {
       setError(
         requestError.response?.data?.message

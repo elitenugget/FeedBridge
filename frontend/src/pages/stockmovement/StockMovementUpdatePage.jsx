@@ -102,7 +102,9 @@ function StockMovementUpdatePage() {
           stockMovementData,
       )
 
-      navigate('/')
+      navigate('/stock-movements', {
+        state: { successMessage: '재고 이동이 수정되었습니다.' },
+      })
     } catch (requestError) {
       setError(
         requestError.response?.status === 404

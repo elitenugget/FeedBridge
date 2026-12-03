@@ -42,7 +42,9 @@ function FarmDeletePage() {
 
     try {
       await axios.delete(`/api/farms/${farm_id}`)
-      navigate('/')
+      navigate('/farms', {
+        state: { successMessage: '농장이 삭제되었습니다.' },
+      })
     } catch (requestError) {
       setError(
         requestError.response?.status === 404

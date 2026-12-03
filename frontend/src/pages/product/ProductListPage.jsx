@@ -1,14 +1,27 @@
 import { useEffect, useState } from 'react'
 import axios from 'axios'
-import { Link } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 
 function ProductListPage() {
+  const location = useLocation()
+  const navigate = useNavigate()
+  const [successMessage, setSuccessMessage] = useState(
+    location.state?.successMessage || '',
+  )
   const [products, setProducts] = useState([])
   const [keyword, setKeyword] = useState('')
   const [isActive, setIsActive] = useState('')
   const [supplyStatus, setSupplyStatus] = useState('')
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+
+  useEffect(() => {
+    if (!successMessage) return undefined
+
+    navigate(location.pathname, { replace: true, state: {} })
+    const timer = window.setTimeout(() => setSuccessMessage(''), 3000)
+    return () => window.clearTimeout(timer)
+  }, [location.pathname, navigate, successMessage])
 
   const requestProducts = async (url, params = {}) => {
     setLoading(true)
@@ -115,6 +128,13 @@ function ProductListPage() {
             메인 대시보드
           </Link>
         </div>
+
+        {successMessage && (
+          <div className="alert alert-success alert-dismissible" role="alert">
+            <strong>✓</strong> {successMessage}
+            <button type="button" className="btn-close" aria-label="알림 닫기" onClick={() => setSuccessMessage('')} />
+          </div>
+        )}
 
         <section className="card shadow-sm mb-4">
           <div className="card-body">
