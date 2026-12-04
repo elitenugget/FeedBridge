@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
 
@@ -12,13 +12,13 @@ function getCurrentLocalDateTime() {
 const initialForm = {
   lot_id: '',
   quantity_delta_kg: '',
-  idempotency_key: '',
   reason: '',
   occurred_at: getCurrentLocalDateTime(),
 }
 
 function StockMovementCreatePage() {
   const navigate = useNavigate()
+  const idempotencyKey = useRef(crypto.randomUUID())
   const [form, setForm] = useState(initialForm)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
@@ -47,7 +47,7 @@ function StockMovementCreatePage() {
       movement_id: null,
       lot_id: Number(form.lot_id),
       quantity_delta_kg: quantity,
-      idempotency_key: form.idempotency_key.trim(),
+      idempotency_key: idempotencyKey.current,
       reason: form.reason.trim(),
       occurred_at: form.occurred_at,
     }
@@ -66,7 +66,7 @@ function StockMovementCreatePage() {
     } catch (requestError) {
       setError(
         requestError.response?.data?.message
-        || '재고 이동 정보를 등록하지 못했습니다. 로트 ID와 중복 처리 방지 키를 확인해 주세요.',
+        || '재고 이동 정보를 등록하지 못했습니다. 로트 ID와 입력 내용을 확인해 주세요.',
       )
     } finally {
       setSubmitting(false)
@@ -136,26 +136,6 @@ function StockMovementCreatePage() {
               <div className="form-text">
                 입고는 양수, 출고는 음수로 입력하며 0은 입력할 수 없습니다.
               </div>
-            </div>
-
-            <div className="col-md-6">
-              <label
-                className="form-label"
-                htmlFor="idempotency_key"
-              >
-                중복 처리 방지 키
-              </label>
-
-              <input
-                className="form-control"
-                id="idempotency_key"
-                name="idempotency_key"
-                type="text"
-                maxLength="100"
-                value={form.idempotency_key}
-                onChange={handleChange}
-                required
-              />
             </div>
 
             <div className="col-md-6">

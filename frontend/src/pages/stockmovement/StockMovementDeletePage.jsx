@@ -123,10 +123,6 @@ function StockMovementDeletePage() {
                       <td>{stockMovement.quantity_delta_kg}</td>
                     </tr>
                     <tr>
-                      <th className="table-light">중복 처리 방지 키</th>
-                      <td>{stockMovement.idempotency_key}</td>
-                    </tr>
-                    <tr>
                       <th className="table-light">재고 변경 사유</th>
                       <td>{stockMovement.reason || '-'}</td>
                     </tr>

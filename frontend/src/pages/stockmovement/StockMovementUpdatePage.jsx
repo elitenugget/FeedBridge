@@ -192,26 +192,6 @@ function StockMovementUpdatePage() {
               </div>
 
               <div className="col-md-6">
-                <label
-                  className="form-label"
-                  htmlFor="idempotency_key"
-                >
-                  중복 처리 방지 키
-                </label>
-
-                <input
-                  className="form-control"
-                  id="idempotency_key"
-                  name="idempotency_key"
-                  type="text"
-                  maxLength="100"
-                  value={form.idempotency_key}
-                  onChange={handleChange}
-                  required
-                />
-              </div>
-
-              <div className="col-md-6">
                 <label className="form-label" htmlFor="occurred_at">
                   발생 일시
                 </label>

@@ -218,7 +218,6 @@ function StockMovementListPage() {
                     <th>재고 이동 ID</th>
                     <th>로트 ID</th>
                     <th>재고 증감 수량(kg)</th>
-                    <th>중복 처리 방지 키</th>
                     <th>변경 사유</th>
                     <th>발생 일시</th>
                     <th>상세</th>
@@ -230,7 +229,6 @@ function StockMovementListPage() {
                         <td>{movement.movement_id}</td>
                         <td>{movement.lot_id}</td>
                         <td>{movement.quantity_delta_kg}</td>
-                        <td>{movement.idempotency_key}</td>
                         <td>{movement.reason || '-'}</td>
                         <td>{formatDateTime(movement.occurred_at)}</td>
                         <td>
