@@ -50,33 +50,78 @@ FeedBridge의 목표는 업무 데이터를 관계형 데이터베이스로 일�
 
 ## 5. 기술 스택
 
-### Backend
+### 5.1 Backend 기술
 
-- Java 21
-- Spring Boot 4.1.1
-- Spring Web MVC
-- Spring Data JPA
-- Hibernate
-- Lombok
-- Gradle
-- WAR 패키징
+| 기술 | 버전·기준 | 용도 |
+|---|---|---|
+| Java | 21 | 백엔드 애플리케이션 개발 언어 |
+| Spring Boot | 4.1.1 | 애플리케이션 실행 및 Spring 의존성 관리 |
+| Spring Web MVC | Spring Boot 관리 버전 | REST API와 React 경로 연결 |
+| Spring Data JPA | Spring Boot 관리 버전 | Repository 및 쿼리 메서드를 이용한 데이터 접근 |
+| Hibernate | Spring Data JPA 포함 | Java Entity와 DB 테이블 매핑 |
+| Lombok | Spring Boot 관리 버전 | 생성자 등 반복 Java 코드 축소 |
+| Gradle | Wrapper 사용 | 의존성 관리, 테스트 및 WAR 빌드 |
+| Tomcat | Spring Boot 관리 버전 | 내장 서버 및 외부 WAR 배포 |
 
-### Frontend
+### 5.2 Backend 등록 라이브러리
 
-- React 19
-- React Router
-- Axios
-- Bootstrap 5
-- Vite
-- Oxlint
+다음 항목은 `backend/build.gradle`에 실제로 등록된 의존성입니다. 별도 버전이 없는 항목은 Spring Boot 4.1.1의 의존성 관리 버전을 사용합니다.
 
-### Database
+| Gradle 설정 | 라이브러리 | 사용 목적 |
+|---|---|---|
+| `implementation` | `org.springframework.boot:spring-boot-starter-data-jpa` | JPA, Hibernate 및 Spring Data Repository 사용 |
+| `implementation` | `org.springframework.boot:spring-boot-starter-webmvc` | REST Controller와 HTTP 요청·응답 처리 |
+| `implementation` | `org.springframework.boot:spring-boot-starter-thymeleaf` | 서버 템플릿 기능 제공. 현재 주 화면은 React이므로 Thymeleaf 템플릿은 사용하지 않음 |
+| `runtimeOnly` | `com.oracle.database.jdbc:ojdbc17` | Oracle Database JDBC 연결 |
+| `runtimeOnly` | `com.h2database:h2` | 로컬 개발 및 Oracle 호환 모드 DB 실행 |
+| `compileOnly` | `org.projectlombok:lombok` | 컴파일 시 Lombok 애너테이션 사용 |
+| `annotationProcessor` | `org.projectlombok:lombok` | Lombok 코드 생성 처리 |
+| `developmentOnly` | `org.springframework.boot:spring-boot-devtools` | 개발 중 자동 재시작 등 편의 기능 |
+| `providedRuntime` | `org.springframework.boot:spring-boot-starter-tomcat-runtime` | WAR를 외부 Tomcat에 배포할 때 런타임 제공 |
+| `testImplementation` | `org.springframework.boot:spring-boot-starter-webmvc-test` | Spring MVC 및 Controller 테스트 지원 |
+| `testRuntimeOnly` | `org.junit.platform:junit-platform-launcher` | JUnit 테스트 실행 |
+| `testCompileOnly`·`testAnnotationProcessor` | `org.projectlombok:lombok` | 테스트 코드의 Lombok 컴파일 및 코드 생성 |
 
-- Oracle Database
-- Oracle JDBC Driver
-- H2 Database(로컬 대체 프로필)
-- PK, FK, UNIQUE, CHECK 제약조건
-- 재고 및 분석 조회용 View
+### 5.3 Frontend 기술
+
+| 기술 | 등록 패키지명 | 등록 버전 | 용도 |
+|---|---|---|---|
+| React | `react` | `^19.3.1` | 사용자 화면과 상태 관리 |
+| React DOM | `react-dom` | `^19.3.1` | React 컴포넌트를 브라우저 DOM에 렌더링 |
+| React Router DOM | `react-router-dom` | `^7.18.7` | 대시보드, 목록, 상세, 등록, 수정 및 삭제 화면 라우팅 |
+| Axios | `axios` | `^1.21.1` | Spring REST API와 JSON 통신 및 공통 오류 처리 |
+| Bootstrap | `bootstrap` | `^5.3.9` | 폼, 버튼, 테이블, 성공·오류 알림 UI |
+| React Bootstrap | `react-bootstrap` | `^2.10.10` | Bootstrap 기반 React UI 컴포넌트 |
+| Web Vitals | `web-vitals` | `^6.2.3` | 웹 화면 성능 지표 측정 지원 |
+| Vite | `vite` | `^8.3.5` | React 개발 서버 및 프로덕션 번들 생성 |
+| Oxlint | `oxlint` | `^1.95.0` | JavaScript와 JSX 정적 검사 |
+
+### 5.4 Frontend 개발·테스트 라이브러리
+
+다음 항목은 `frontend/package.json`의 `devDependencies`에 등록되어 있습니다.
+
+| 라이브러리 | 등록 버전 | 사용 목적 |
+|---|---|---|
+| `@vitejs/plugin-react` | `^6.3.0` | Vite에서 React JSX 및 Fast Refresh 지원 |
+| `@testing-library/react` | `^16.3.3` | React 컴포넌트 테스트 |
+| `@testing-library/jest-dom` | `^8.0.0` | DOM 테스트용 matcher 제공 |
+| `@testing-library/user-event` | `^14.6.13` | 클릭과 입력 등 사용자 동작 테스트 |
+| `@types/react` | `^19.3.3` | React 타입 정의 |
+| `@types/react-dom` | `^19.3.0` | React DOM 타입 정의 |
+| `vite` | `^8.3.5` | 개발 서버와 빌드 도구 |
+| `oxlint` | `^1.95.0` | 프론트엔드 코드 검사 |
+
+### 5.5 Database
+
+| 기술 | 용도 |
+|---|---|
+| Oracle Database | 운영 데이터 저장소 |
+| Oracle JDBC Driver | Spring Boot와 Oracle 연결 |
+| H2 Database | 로컬 대체 DB 및 Oracle 호환 모드 |
+| PK·FK·UNIQUE·CHECK | 데이터 관계와 무결성 보장 |
+| Database View | 재고 합계와 수요·출하 분석 조회 |
+
+> `^`가 붙은 Frontend 버전은 `package.json`에 선언된 허용 범위입니다. 실제 설치 버전은 `package-lock.json`에 고정됩니다.
 
 ## 6. 주요 기능
 
